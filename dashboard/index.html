@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldwork · Token launch radar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main aria-busy="true">
+<header class="flex">
+  <b id="brand">Fieldwork</b> Token launch radar
+  <span id="source"></span>
+  <time></time>
+</header>
+<section id="board" hidden>
+  <div class="flex intro">
+    <div><h1></h1><p id="description"></p></div>
+    <div class="flex strip" id="counts"></div>
+  </div>
+  <nav class="flex" aria-label="Protocol status"></nav>
+  <details id="method">
+    <summary>Method</summary>
+    <article>
+      <h2>Selection and estimates</h2>
+      <p id="provenance"></p>
+      <p>Pre-token means DefiLlama records no token. Keep the watchlist first. For other records without identifiers or cap, exclude CEX, Bridge, Canonical Bridge, Cross Chain Bridge, Liquid Staking, Liquid Restaking, Restaked BTC, Anchor BTC and Decentralized BTC. Also exclude versioned, wrapped, staked and staking names and major exchange prefixes. A cap without identifiers also goes to Set aside. Verify parent and token status for every discovery.</p>
+      <p id="floor"></p>
+      <p>Use at least five Trading peers. Take the median of individual cap/TVL ratios, averaging the middle two for even counts. Try exact category, then family, then global. Retain extremes outside 0.001–10×. Q1 and Q3 interpolate between adjacent ratios at zero-based positions (N − 1) × 0.25 and 0.75. These show sensitivity to peer dispersion.</p>
+      <p>Vault includes Risk Curators, Onchain Capital Allocator, Liquidity Manager, Yield, Yield Aggregator, Farm and Leveraged Farming. Credit includes Lending, Uncollateralized Lending, CDP, CDP Manager, Collateral Markets and Collateral Management.</p>
+      <p>Multiply TVL by the median, then by 1 + 7d percentage points (limited to ±40) / 200, then by 0.85 + 0.25 × min(tracked days / 30.4375, 24 months) / 24. Missing change or date gives a neutral 1×. Round once to whole USD, bounded from $1 to $100 trillion. Rank descending with slug ties ascending.</p>
+      <p>Evidence measures support independently of value. Source earns 35 for category, 20 for family or 0 for global. Add 2 per exact peer up to 20. Q3/Q1 earns 15 up to 4, 8 through 10, otherwise 0. Change and history each earn 15, reduced to 5 for clipped growth or under 90 days respectively, 0 if missing. Subtract 10 for review and limit to 0–100.</p>
+      <h2 id="sparse"></h2>
+    </article>
+  </details>
+  <form class="flex" role="search">
+    <label>Search<input type="search" name="q" placeholder="Name, slug, chain or token" autocomplete="off"></label>
+    <button type="reset">Reset</button>
+  </form>
+  <div class="flex" id="summary" role="status"></div>
+  <div id="results"></div>
+</section>
+<section id="detail" hidden></section>
+</main>
+<script src="../data.js"></script>
+<script src="radar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
